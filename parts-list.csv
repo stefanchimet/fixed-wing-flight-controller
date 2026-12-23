@@ -4,18 +4,25 @@ On board,Processor,8 MHz crystal + load caps,Choose to match ST load spec,1,0.6,
 On board,Sensor,IMU 1 (gyro + accelerometer),ICM-42688-P,1,5,5,Own SPI bus and regulator; long lead time seen
 On board,Sensor,IMU 2 (gyro + accelerometer),BMI270,1,3.73,3.73,DigiKey listing price. Replaces BMI088: conflicting lifecycle listings
 On board,Sensor,Barometer,DPS368,1,3,3,Cover with open-cell foam; keep out of airflow and light
-On board,Power,"5 V logic buck, 60 V input",TPS54560,1,6,6,"Needs inductor, Schottky diode, capacitors"
-On board,Power,"Servo buck, 5 A max",TPS54560,1,6,6,Size after choosing servos. 6 V output needs 3S or higher
-On board,Power,Inductors + Schottky diodes for bucks,Size from TI datasheet,2,2.5,5.0,Quantity = sets
-On board,Power,"3.3 V main regulator, 1 A",TLV75733P,1,0.6,0.6,Check heat: drops 5 V to 3.3 V
-On board,Power,3.3 V low-noise IMU regulators,TPS7A2033,2,0.8,1.6,One per IMU
-On board,Power,"Reverse-polarity P-FET, 60 V + gate Zener",Choose by input current,1,1.5,1.5,"Carries board and servo power, not motor current"
-On board,Power,Input surge clamp (TVS),SMBJ28A,1,0.5,0.5,For 6S (25.2 V full)
-On board,Power,Battery voltage divider,1% resistors,1,0.1,0.1,Keep ADC pin below 3.3 V at 6S
+On board,Power,"5 V logic buck, 60 V input",TPS54560,1,6,6,Same circuit as servo buck; see power-section.md
+On board,Power,"Servo buck, 5 V",TPS54560,1,6,6,"About 3 A continuous, 5 A bursts"
+On board,Power,"Buck inductor, 6.8 uH",Coilcraft XAL7070-682,2,2.5,5.0,Listed 12.8 A saturation
+On board,Power,"Buck catch diode, 60 V 5 A",B560C,2,0.6,1.2,
+On board,Power,"Buck input capacitors, 2.2 uF 100 V X7R",Any X7R,8,0.3,2.4,4 per buck
+On board,Power,"Buck output capacitors, 47 uF 10 V",X5R or X7R,7,0.4,2.8,3 per buck + 1 on 5V_SYS
+On board,Power,"Battery input capacitor, 100 uF 50 V",Electrolytic,1,0.5,0.5,Damps plug-in spike
+On board,Power,"Servo rail bulk capacitor, 470 uF 10 V",Low ESR,1,0.8,0.8,
+On board,Power,Servo rail clamp,SMBJ6.0A,1,0.5,0.5,
+On board,Power,"3.3 V main regulator, 1 A",TLV75733PDYDR,1,0.6,0.6,DYD package has a heat pad; needs copper + vias
+On board,Power,3.3 V low-noise IMU regulators,TPS7A2033PDBVR,2,0.8,1.6,One per IMU; off until firmware enables
+On board,Power,"Reverse-polarity P-FET, 60 V",DMP6023LE-13,1,1.2,1.2,Confirm gate rating; 24-week lead time seen
+On board,Power,"P-FET gate Zener, 12 V",BZT52C12 type,1,0.2,0.2,
+On board,Power,Input surge clamp (TVS),SMBJ28A,1,0.5,0.5,Place after the P-FET
+On board,Power,Voltage-sense dividers,1% resistors,1,0.1,0.1,Battery 100k/10k; 5 V rails 10k/10k
 On board,Storage / USB,microSD socket,Any with card detect,1,1.5,1.5,
 On board,Storage / USB,"USB-C receptacle, USB 2.0",16-pin type,1,0.8,0.8,Needs two 5.1k CC resistors
 On board,Storage / USB,USB ESD protection,USBLC6-2SC6,1,0.5,0.5,
-On board,Storage / USB,USB / battery 5 V selection,Schottky or ideal diode pair,1,0.6,0.6,Stops battery power feeding back into USB
+On board,Storage / USB,USB / battery 5 V selection,TPS2116DRLR,1,1,1,Priority mux; replaces Schottky pair
 On board,Connectors,JST-GH connectors,"GPS, telemetry, RC, airspeed, spare",5,0.6,3.0,
 On board,Connectors,Servo / ESC header,"3 x 8 pins, 2.54 mm",1,0.8,0.8,Do not join ESC BEC power to servo rail
 On board,Connectors,Battery input + ESC current-sense pads,Size by current,1,1,1,
