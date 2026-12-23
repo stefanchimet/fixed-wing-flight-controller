@@ -1,0 +1,116 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="fc" name="Block diagram">
+    <mxGraphModel dx="1100" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="&lt;b&gt;Fixed-wing flight controller: block diagram v0.2&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontColor=#222222;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="50" y="25" width="800" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="ldo" value="&lt;b&gt;3.3 V regulators&lt;/b&gt;&lt;br&gt;Separate quiet IMU rail" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#222222;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="50" y="90" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="buck" value="&lt;b&gt;5 V buck&lt;/b&gt;&lt;br&gt;GPS, RC, telemetry power" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#222222;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="317" y="90" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="bat" value="&lt;b&gt;Battery input&lt;/b&gt;&lt;br&gt;2S-6S, reverse protection" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#222222;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="583" y="90" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="bec" value="&lt;b&gt;Servo regulator&lt;/b&gt;&lt;br&gt;Separate 5-6 V rail" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#222222;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="850" y="90" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="imu" value="&lt;b&gt;Dual IMU&lt;/b&gt;&lt;br&gt;ICM-42688-P + BMI270" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#222222;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="50" y="230" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="baro" value="&lt;b&gt;Barometer&lt;/b&gt;&lt;br&gt;Altitude" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#222222;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="50" y="330" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="air" value="&lt;b&gt;Airspeed sensor&lt;/b&gt;&lt;br&gt;Pitot tube, external" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#222222;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="50" y="430" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="gps" value="&lt;b&gt;GPS + compass&lt;/b&gt;&lt;br&gt;External module" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#222222;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="50" y="530" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="mcu" value="&lt;b&gt;STM32H743 MCU&lt;/b&gt;&lt;br&gt;&lt;br&gt;Sensor drivers&lt;br&gt;Attitude estimation (EKF)&lt;br&gt;Control loops&lt;br&gt;Flight modes + failsafe&lt;br&gt;Logging" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontColor=#222222;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="430" y="230" width="240" height="360" as="geometry"/>
+        </mxCell>
+        <mxCell id="servo" value="&lt;b&gt;Servos + motor ESC&lt;/b&gt;&lt;br&gt;8 outputs" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#222222;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="850" y="230" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="rc" value="&lt;b&gt;RC receiver&lt;/b&gt;&lt;br&gt;Pilot commands, failsafe" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#222222;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="850" y="330" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="tel" value="&lt;b&gt;Telemetry radio&lt;/b&gt;&lt;br&gt;Ground station link" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#222222;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="850" y="430" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="log" value="&lt;b&gt;microSD + USB-C&lt;/b&gt;&lt;br&gt;Flight logs, configuration" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#222222;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="850" y="530" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="dbg" value="&lt;b&gt;Debug + status&lt;/b&gt;&lt;br&gt;SWD header, LEDs, buzzer" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#222222;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="430" y="670" width="240" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="imu-mcu" value="SPI1 + SPI4" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#444444;fontColor=#222222;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.08333333333333333;endArrow=classic;" edge="1" parent="1" source="imu" target="mcu">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="baro-mcu" value="SPI2" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#444444;fontColor=#222222;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.3611111111111111;endArrow=classic;" edge="1" parent="1" source="baro" target="mcu">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="air-mcu" value="I2C" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#444444;fontColor=#222222;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.6388888888888888;endArrow=classic;" edge="1" parent="1" source="air" target="mcu">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="gps-mcu" value="UART + I2C" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#444444;fontColor=#222222;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.9166666666666666;endArrow=classic;startArrow=classic;" edge="1" parent="1" source="gps" target="mcu">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="mcu-servo" value="PWM / DShot" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#444444;fontColor=#222222;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.08333333333333333;entryX=0;entryY=0.5;endArrow=classic;" edge="1" parent="1" source="mcu" target="servo">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rc-mcu" value="UART (CRSF)" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#444444;fontColor=#222222;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.3611111111111111;endArrow=classic;startArrow=classic;" edge="1" parent="1" source="rc" target="mcu">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="mcu-tel" value="UART (MAVLink)" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#444444;fontColor=#222222;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.6388888888888888;entryX=0;entryY=0.5;endArrow=classic;startArrow=classic;" edge="1" parent="1" source="mcu" target="tel">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="mcu-log" value="SDMMC / USB" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#444444;fontColor=#222222;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.9166666666666666;entryX=0;entryY=0.5;endArrow=classic;startArrow=classic;" edge="1" parent="1" source="mcu" target="log">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="bat-buck" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#444444;fontColor=#222222;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;endArrow=classic;" edge="1" parent="1" source="bat" target="buck">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="buck-ldo" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#444444;fontColor=#222222;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;endArrow=classic;" edge="1" parent="1" source="buck" target="ldo">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="bat-bec" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#444444;fontColor=#222222;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=classic;" edge="1" parent="1" source="bat" target="bec">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ldo-imu" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#444444;fontColor=#222222;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=1;entryX=0.25;entryY=0;endArrow=classic;" edge="1" parent="1" source="ldo" target="imu">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ldo-mcu" value="3.3 V" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#444444;fontColor=#222222;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.75;exitY=1;entryX=0.5;entryY=0;endArrow=classic;" edge="1" parent="1" source="ldo" target="mcu">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="200" y="190"/>
+              <mxPoint x="550" y="190"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bat-mcu" value="V / I sense (ADC)" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#444444;fontColor=#222222;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.75;exitY=1;entryX=0.8;entryY=0;endArrow=classic;" edge="1" parent="1" source="bat" target="mcu">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="733" y="190"/>
+              <mxPoint x="622" y="190"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bec-servo" value="Servo power" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#444444;fontColor=#222222;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=classic;" edge="1" parent="1" source="bec" target="servo">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="mcu-dbg" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#444444;fontColor=#222222;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=classic;startArrow=classic;" edge="1" parent="1" source="mcu" target="dbg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="key" value="&lt;b&gt;Color key&lt;/b&gt;&lt;br&gt;Yellow: power. Green: sensors.&lt;br&gt;Blue: processor. Purple: inputs / outputs." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontColor=#222222;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="670" width="300" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

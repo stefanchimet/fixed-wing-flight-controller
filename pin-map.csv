@@ -1,0 +1,83 @@
+﻿Block,MCU pin,LQFP100 pin no.,Function,Alternate function,Use,Notes
+IMU 1 (ICM-42688-P),PA4,28,GPIO,-,Chip select,10k pull-up to IMU 1 rail
+IMU 1 (ICM-42688-P),PA5,29,SPI1_SCK,AF5,Clock,
+IMU 1 (ICM-42688-P),PA6,30,SPI1_MISO,AF5,Data in,
+IMU 1 (ICM-42688-P),PA7,31,SPI1_MOSI,AF5,Data out,
+IMU 1 (ICM-42688-P),PC4,32,EXTI,EXTI,Data ready,Interrupt line 4
+IMU 1 (ICM-42688-P),PD10,57,GPIO,-,Regulator enable,Lets firmware power-cycle IMU 1
+IMU 2 (BMI270),PE11,41,GPIO,-,Chip select,10k pull-up to IMU 2 rail
+IMU 2 (BMI270),PE12,42,SPI4_SCK,AF5,Clock,
+IMU 2 (BMI270),PE13,43,SPI4_MISO,AF5,Data in,
+IMU 2 (BMI270),PE14,44,SPI4_MOSI,AF5,Data out,
+IMU 2 (BMI270),PE15,45,EXTI,EXTI,Data ready,Interrupt line 15
+IMU 2 (BMI270),PD11,58,GPIO,-,Regulator enable,Lets firmware power-cycle IMU 2
+Barometer (DPS368),PB12,51,GPIO,-,Chip select,10k pull-up
+Barometer (DPS368),PB13,52,SPI2_SCK,AF5,Clock,
+Barometer (DPS368),PB14,53,SPI2_MISO,AF5,Data in,
+Barometer (DPS368),PB15,54,SPI2_MOSI,AF5,Data out,
+GPS + compass,PA9,68,USART1_TX,AF7,To GPS RX,
+GPS + compass,PA10,69,USART1_RX,AF7,From GPS TX,
+GPS + compass,PB6,92,I2C1_SCL,AF4,Compass clock,2.2k pull-up to 3.3 V
+GPS + compass,PB7,93,I2C1_SDA,AF4,Compass data,2.2k pull-up to 3.3 V
+Airspeed,PB10,46,I2C2_SCL,AF4,Clock,2.2k pull-up to 3.3 V
+Airspeed,PB11,47,I2C2_SDA,AF4,Data,2.2k pull-up to 3.3 V
+RC receiver,PC6,63,USART6_TX,AF7,To receiver RX,CRSF
+RC receiver,PC7,64,USART6_RX,AF7,From receiver TX,CRSF
+Telemetry,PD5,86,USART2_TX,AF7,To radio RX,MAVLink
+Telemetry,PD6,87,USART2_RX,AF7,From radio TX,MAVLink
+Telemetry,PD3,84,USART2_CTS,AF7,Flow control in,
+Telemetry,PD4,85,USART2_RTS,AF7,Flow control out,
+Outputs,PD12,59,TIM4_CH1,AF2,Servo 1,Group A
+Outputs,PD13,60,TIM4_CH2,AF2,Servo 2,Group A
+Outputs,PD14,61,TIM4_CH3,AF2,Servo 3,Group A
+Outputs,PD15,62,TIM4_CH4,AF2,Servo 4,Group A
+Outputs,PA0,22,TIM5_CH1,AF2,Servo 5,Group B
+Outputs,PA1,23,TIM5_CH2,AF2,Servo 6,Group B
+Outputs,PB0,34,TIM3_CH3,AF2,Motor 1,Group C: PWM or DShot
+Outputs,PB1,35,TIM3_CH4,AF2,Motor 2 / spare,Group C: PWM or DShot
+Power sensing,PC0,15,ADC1_INP10,Analog,Battery voltage,Divider + RC filter
+Power sensing,PC1,16,ADC1_INP11,Analog,Motor current,From ESC; confirm its output stays below 3.3 V
+Power sensing,PC5,33,ADC1_INP8,Analog,Servo rail voltage,Divider + RC filter
+Power sensing,PA2,24,ADC1_INP14,Analog,5 V rail voltage,Divider + RC filter
+microSD,PC8,65,SDMMC1_D0,AF12,Data 0,47k pull-up
+microSD,PC9,66,SDMMC1_D1,AF12,Data 1,47k pull-up
+microSD,PC10,78,SDMMC1_D2,AF12,Data 2,47k pull-up
+microSD,PC11,79,SDMMC1_D3,AF12,Data 3,47k pull-up
+microSD,PC12,80,SDMMC1_CK,AF12,Clock,Series resistor near MCU
+microSD,PD2,83,SDMMC1_CMD,AF12,Command,47k pull-up
+microSD,PD7,88,GPIO,-,Card detect,
+USB-C,PA11,70,USB_OTG_FS_DM,AF10,D-,Through ESD chip
+USB-C,PA12,71,USB_OTG_FS_DP,AF10,D+,Through ESD chip
+USB-C,PC13,7,GPIO,-,USB power detect,Divider from VBUS
+Debug,PA13,72,DEBUG_JTMS-SWDIO,AF0,SWDIO,
+Debug,PA14,76,DEBUG_JTCK-SWCLK,AF0,SWCLK,
+Debug,PB3,89,DEBUG_JTDO-SWO,AF0,SWO trace,
+Debug,PD8,55,USART3_TX,AF7,Console out,
+Debug,PD9,56,USART3_RX,AF7,Console in,
+Status,PE3,2,GPIO,-,LED 1,
+Status,PE4,3,GPIO,-,LED 2,
+Status,PE5,4,TIM15_CH1,AF4,Buzzer,Through transistor
+Expansion,PE7,37,UART7_RX,AF7,Spare serial in,
+Expansion,PE8,38,UART7_TX,AF7,Spare serial out,
+Expansion,PD0,81,FDCAN1_RX,AF9,CAN in,Optional; needs transceiver
+Expansion,PD1,82,FDCAN1_TX,AF9,CAN out,Optional; needs transceiver
+Clock,PH0,12,RCC_OSC_IN,-,8 MHz crystal,
+Clock,PH1,13,RCC_OSC_OUT,-,8 MHz crystal,
+Spare,PE2,1,,,Unassigned,
+Spare,PE6,5,,,Unassigned,
+Spare,PC14,8,,,Unassigned,
+Spare,PC15,9,,,Unassigned,
+Spare,PC2_C,17,,,Unassigned,Analog-only pin
+Spare,PC3_C,18,,,Unassigned,Analog-only pin
+Spare,PA3,25,,,Unassigned,
+Spare,PB2,36,,,Unassigned,
+Spare,PE9,39,,,Unassigned,
+Spare,PE10,40,,,Unassigned,
+Spare,PA8,67,,,Unassigned,
+Spare,PA15,77,,,Unassigned,
+Spare,PB4,90,,,Unassigned,
+Spare,PB5,91,,,Unassigned,
+Spare,PB8,95,,,Unassigned,
+Spare,PB9,96,,,Unassigned,
+Spare,PE0,97,,,Unassigned,
+Spare,PE1,98,,,Unassigned,
