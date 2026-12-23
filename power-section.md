@@ -28,6 +28,8 @@ Battery -> P-FET -> VBAT_P -+-> Buck A -> 5V_BUCK -> mux -> 5V_SYS -+-> main LDO
 | 5V_SYS total, including the 3.3 V rails | 0.75 A | 2.1 A | 2.5 A (mux) |
 | 5V_SERVO | 1-2 A | 5 A | about 3 A continuous, 5 A bursts |
 
+The 3V3 figures assume the processor runs at 400 MHz. At 480 MHz the peak could reach about 0.75 A; see [processor-section.md](processor-section.md).
+
 The 5V_SYS peak is mostly the telemetry radio transmitting. It exceeds a standard 500 mA USB port, so don't transmit at high power on USB alone.
 
 ## 1. Battery input
