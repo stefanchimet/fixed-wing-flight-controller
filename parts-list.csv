@@ -21,11 +21,14 @@ On board,Power,"Reverse-polarity P-FET, 60 V",DMP6023LE-13,1,1.2,1.2,Confirm gat
 On board,Power,"P-FET gate Zener, 12 V",BZT52C12 type,1,0.2,0.2,
 On board,Power,Input surge clamp (TVS),SMBJ28A,1,0.5,0.5,Place after the P-FET
 On board,Power,Voltage-sense dividers,1% resistors,1,0.1,0.1,Battery 100k/10k; 5 V rails 10k/10k
-On board,Storage / USB,microSD socket,Any with card detect,1,1.5,1.5,
+On board,Storage / USB,microSD socket,Hirose DM3AT-SF-PEJM5,1,2.5,2.5,Card switch closes when a card is in; rated to -25 C
 On board,Storage / USB,"USB-C receptacle, USB 2.0",GCT USB4105-GF-A,1,0.8,0.8,Needs two separate 5.1k CC resistors
 On board,Storage / USB,USB ESD protection,USBLC6-2SC6,1,0.5,0.5,
 On board,Storage / USB,USB / battery 5 V selection,TPS2116DRLR,1,1,1,Priority mux; replaces Schottky pair
-On board,Connectors,JST-GH connectors,"GPS, telemetry, RC, airspeed, spare",5,0.6,3.0,
+On board,Connectors,"JST-GH, 6-pin",SM06B-GHS-TB,2,0.6,1.2,GPS and telemetry; Pixhawk pin order
+On board,Connectors,"JST-GH, 4-pin",SM04B-GHS-TB,3,0.5,1.5,"Receiver, airspeed, spare serial"
+On board,Connectors,Current-limited 5 V switch,TPS2553DBVR,2,0.9,1.8,A shorted cable should not reset the processor
+On board,Connectors,"ESD protection, 4 lines",TPD4E05U06DQAR,4,0.4,1.6,One per connector group
 On board,Connectors,Servo / ESC header,"3 x 8 pins, 2.54 mm",1,0.8,0.8,Do not join ESC BEC power to servo rail
 On board,Connectors,Battery input + ESC current-sense pads,Size by current,1,1,1,
 On board,Connectors,"SWD debug header, 10-pin 1.27 mm",ARM Cortex standard,1,0.7,0.7,

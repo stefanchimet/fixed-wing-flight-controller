@@ -45,7 +45,7 @@ microSD,PC10,78,SDMMC1_D2,AF12,Data 2,47k pull-up
 microSD,PC11,79,SDMMC1_D3,AF12,Data 3,47k pull-up
 microSD,PC12,80,SDMMC1_CK,AF12,Clock,Series resistor near MCU
 microSD,PD2,83,SDMMC1_CMD,AF12,Command,47k pull-up
-microSD,PD7,88,GPIO,-,Card detect,
+microSD,PD7,88,GPIO,-,Card detect,Low = card in; 10k pull-up
 USB-C,PA11,70,USB_OTG_FS_DM,AF10,D-,Through ESD chip
 USB-C,PA12,71,USB_OTG_FS_DP,AF10,D+,Through ESD chip
 USB-C,PC13,7,GPIO,-,USB power detect,Divider from VBUS
@@ -57,10 +57,12 @@ Debug,PD9,56,USART3_RX,AF7,Console in,
 Status,PE3,2,GPIO,-,LED 1,
 Status,PE4,3,GPIO,-,LED 2,
 Status,PE5,4,TIM15_CH1,AF4,Buzzer,Through transistor
-Expansion,PE7,37,UART7_RX,AF7,Spare serial in,
+Status,PE0,97,GPIO,-,Receiver 5 V fault,Low = overloaded; 10k pull-up
+Status,PE1,98,GPIO,-,Cable 5 V fault,Low = overloaded; 10k pull-up
+Expansion,PE7,37,UART7_RX,AF7,Spare serial in,3.3 V only; pin is not 5 V tolerant
 Expansion,PE8,38,UART7_TX,AF7,Spare serial out,
-Expansion,PD0,81,FDCAN1_RX,AF9,CAN in,Optional; needs transceiver
-Expansion,PD1,82,FDCAN1_TX,AF9,CAN out,Optional; needs transceiver
+Expansion,PD0,81,FDCAN1_RX,AF9,CAN in,Test pads only in v1
+Expansion,PD1,82,FDCAN1_TX,AF9,CAN out,Test pads only in v1
 Clock,PH0,12,RCC_OSC_IN,-,8 MHz crystal,
 Clock,PH1,13,RCC_OSC_OUT,-,8 MHz crystal,
 Spare,PE2,1,,,Unassigned,
@@ -79,5 +81,3 @@ Spare,PB4,90,,,Unassigned,
 Spare,PB5,91,,,Unassigned,
 Spare,PB8,95,,,Unassigned,
 Spare,PB9,96,,,Unassigned,
-Spare,PE0,97,,,Unassigned,
-Spare,PE1,98,,,Unassigned,

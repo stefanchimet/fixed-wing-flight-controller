@@ -10,7 +10,7 @@ Status: calculated on paper. Not simulated, built or tested. Part values can be 
 Battery -> P-FET -> VBAT_P -+-> Buck A -> 5V_BUCK -> mux -> 5V_SYS -+-> main LDO  -> 3V3 (MCU, baro, microSD)
                             |                         ^            +-> IMU1 LDO  -> 3V3_IMU1 (on/off: PD10)
                             |              USB VBUS --+            +-> IMU2 LDO  -> 3V3_IMU2 (on/off: PD11)
-                            |                                      +-> GPS, receiver, telemetry, airspeed
+                            |                                      +-> two current-limited switches -> all cables
                             +-> Buck B -> 5V_SERVO -> servo header only
 ```
 
@@ -109,6 +109,8 @@ It uses the battery supply when that is above about 4.3 V (3.96-4.64 V across to
 - **Use the DYD package for U4.** It has a heat pad. Estimated rise is 36-55 C at 0.35 A and 62-95 C at 0.6 A, depending on copper, so give it copper and vias.
 - Both IMUs stay **off** until firmware turns them on, because the chips pull EN low internally.
 - To power-cycle an IMU: drive its SPI and CS pins low, turn EN off, wait 20 ms, turn it on, then set it up again. Otherwise it can stay half-powered through its data pins.
+
+External cables get their 5 V through two current-limited switches. See [connectors-section.md](connectors-section.md).
 
 ## 5. Voltage sensing
 
